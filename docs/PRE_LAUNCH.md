@@ -2,13 +2,22 @@
 
 Tick each item on **staging first**, then on production. Details of the sample copy are in `DESIGN_HANDOFF.md` (sections "Pre-launch checklist...").
 
+## Delete before launch
+The single list of test and sample data. Other sections point here instead of repeating it. Do it on staging before it seeds production (or on production if content was entered by hand). Never run `scripts/seed` on production.
+- [ ] Test orders #119, #193, #195, #197, #198, #199, #202.
+- [ ] Dev coupon #196.
+- [ ] All `_dev_sample` data: run `scripts/seed purge` (products, variations, images, reviews, sample pages' flags). It refuses on production, so run it on staging first.
+- [ ] QA products (names start with "QA ", hidden, flagged `_dev_sample`).
+- [ ] User `qa_customer` and any other sample orders or customers.
+- [ ] Options `odt_def_bak` and `odt_bo_bak`, if present.
+- [ ] Check afterwards: no order, product, comment or user is left with `_dev_sample`, and the order and product counts match the real catalogue.
+
 ## Data and content
-- [ ] Production starts **without** sample data: do not run `scripts/seed`. On any copied DB run `scripts/seed purge` (removes everything flagged `_dev_sample`: products, variations, images, reviews, sample pages' flags).
+- [ ] Production starts **without** sample data: do not run `scripts/seed`. Remove everything in "Delete before launch" first.
 - [ ] Real catalogue: products, descriptions, specs, photos, categories (final names).
 - [ ] Client copy: About stats and story, Contact details and hours, Home reviews (or hide the section), footer address/phone/email, policy pages reviewed by the client.
 - [ ] "Shipping and returns (global)" pattern edited by the client (Settings > Odontic: Product page > Edit Shipping and returns content).
-- [ ] Delete test orders (#119, #193, #195, #197, #198, #199), `qa_customer`, dev coupons `odt10` and `odtfix10`.
-- [ ] Delete options `odt_def_bak`, `odt_bo_bak` if present.
+- [ ] Test and sample data removed: see "Delete before launch".
 
 ## Payments, shipping, tax, currency
 - [ ] Disable Bank transfer (BACS).
@@ -43,11 +52,6 @@ Tick each item on **staging first**, then on production. Details of the sample c
 - [ ] Stripe, PayPal and Cloudflare accounts are owned by the client; the developer is added as a user.
 - [ ] Run the currency plugin comparison (u2code, psmwoo, YayCurrency) on the real Cart and Checkout blocks with USD, CAD and EUR before choosing for production.
 - [ ] Check Turnstile, SMTP and the full MailPoet flow (subscribe, confirmation email, unsubscribe).
-
-## Sample data and test records
-- [ ] Delete test orders #193, #195, #197, #198, #199, #202 and dev coupon #196.
-- [ ] Run `scripts/seed purge` to remove all `_dev_sample` data (never run on production; run it on staging before it seeds production).
-- [ ] Disable the Bank transfer (BACS) gateway.
 
 ## Real client content
 - [ ] Real shipping zones and free-shipping thresholds; real FX source.
