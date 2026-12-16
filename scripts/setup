@@ -8,7 +8,7 @@ run() { $WP "$@"; }
 
 # Theme and plugins. Free plugins come from composer; premium ones are installed by hand (docs/PREMIUM_PLUGINS.md).
 run theme activate odontic "$@" || true
-for p in odontic-core woocommerce fluentform woocommerce-gateway-stripe woocommerce-paypal-payments mailpoet yaycurrency; do
+for p in odontic-core woocommerce fluentform woocommerce-gateway-stripe woocommerce-paypal-payments yaycurrency; do
   if run plugin is-installed "$p" "$@" 2>/dev/null; then
     run plugin is-active "$p" "$@" 2>/dev/null || run plugin activate "$p" --skip-themes "$@"
   else

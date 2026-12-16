@@ -14,7 +14,7 @@ Managed hosting suggestion: WordPress.com or Pressable. The pipeline works on an
 | Downtime | seconds of mixed files during the sync | none (atomic symlink switch) |
 | Recommended for | **shared or managed hosting** | **VPS** |
 
-Option B layout (one-time setup on the server): `$BASE/releases/<id>/`, `$BASE/current -> releases/<id>`, and in `$WP_PATH/wp-content` the symlinks `themes/odontic -> $BASE/current/wp-content/themes/odontic`, `plugins/odontic-core -> $BASE/current/wp-content/plugins/odontic-core`, plus one symlink per composer plugin (woocommerce, fluentform, mailpoet, woocommerce-gateway-stripe, woocommerce-paypal-payments). Premium plugins stay as real folders.
+Option B layout (one-time setup on the server): `$BASE/releases/<id>/`, `$BASE/current -> releases/<id>`, and in `$WP_PATH/wp-content` the symlinks `themes/odontic -> $BASE/current/wp-content/themes/odontic`, `plugins/odontic-core -> $BASE/current/wp-content/plugins/odontic-core`, plus one symlink per composer plugin (woocommerce, fluentform, woocommerce-gateway-stripe, woocommerce-paypal-payments). Premium plugins stay as real folders.
 
 ## Variables (GitHub > Settings > Environments > staging / production)
 

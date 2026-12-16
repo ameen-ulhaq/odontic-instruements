@@ -18,7 +18,7 @@ The repo root mirrors the WordPress root, but a whitelist `.gitignore` tracks on
 
 1. Get a WordPress install (PHP 8.1+, WordPress 6.6+) with WooCommerce support: WordPress Studio, Local, `wp-env`, or Docker (see `docs/ARCHITECTURE.md` > Local development).
 2. Clone this repo **into the WordPress root** (or copy its tracked folders there).
-3. `composer install` installs the free plugins (WooCommerce, Fluent Forms, MailPoet, Stripe, PayPal) into `wp-content/plugins/`.
+3. `composer install` installs the free plugins (WooCommerce, Fluent Forms, Stripe, PayPal) into `wp-content/plugins/`.
 4. Install premium plugins by hand: `docs/PREMIUM_PLUGINS.md`.
 5. `scripts/setup` (idempotent: activates theme and plugins, creates pages, categories, attributes, forms, option defaults).
 6. Optional, never on production: `scripts/seed` for sample products, `scripts/seed purge` to remove them.

@@ -5,7 +5,7 @@ Premium plugin files are **never committed** (licence terms, and they update the
 | Plugin | Free/Premium | Used for | Install method | Licence holder |
 |---|---|---|---|---|
 | YayCurrency (Pro features if used) | free core from wordpress.org; Pro is paid | multi-currency USD/CAD/EUR, converts shipping and coupon thresholds | wp-admin > Plugins > Upload, or `wp plugin install <zip>` on each server; the free version also installs with `wp plugin install yaycurrency` | TODO: client or agency account |
-| WooCommerce, Fluent Forms, MailPoet, Stripe, PayPal Payments | free | shop, forms, newsletters, payments | `composer install` | n/a |
+| WooCommerce, Fluent Forms, Stripe, PayPal Payments | free | shop, forms (including the newsletter signup), payments | `composer install` | n/a |
 | Fluent Forms Pro / Turnstile integration (if needed) | optional | spam protection, advanced fields | upload zip | TODO |
 | SMTP plugin (FluentSMTP is free) | free | mail delivery | wp-admin | n/a |
 
