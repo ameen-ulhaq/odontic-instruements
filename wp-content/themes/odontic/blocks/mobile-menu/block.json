@@ -1,11 +1,12 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
+	"editorScript": "odontic-editor-blocks",
 	"name": "odontic/mobile-menu",
 	"title": "Mobile category menu",
 	"category": "theme",
 	"description": "Full-screen drawer with a drill-down category list built from the product category tree.",
-	"supports": { "html": false, "align": false },
+	"supports": { "html": false, "align": false, "inserter": false },
 	"render": "file:./render.php",
 	"viewScript": "file:./view.js"
 }

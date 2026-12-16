@@ -47,3 +47,20 @@ All seed products, reviews and images carry `_dev_sample=1` and must be deleted 
 
 ## Related products order
 Same subcategory first, then same top-level category, then bestsellers; ties by newest. Deterministic and cached per product; the cache clears when products are saved.
+
+## Header: what the client can edit
+
+Open Appearance > Editor > Patterns/Template parts > Header. The editor shows grey placeholder cards for the two category menus and a small "Currency switcher" label. These are editor-only stand-ins; the real menus and switcher appear on the site.
+
+**Safe to edit**
+- Top bar text ("Worldwide shipping · Free over $99"). Keep it in sync with the free-shipping threshold in WooCommerce.
+- The four top links (About, Contact, Track order, Log in / Register): labels and URLs.
+- The text of the "All products" button.
+- The search placeholder text.
+
+**Leave alone**
+- The "Category mega menu" and "Mobile category menu" blocks. They build themselves from Products > Categories: change categories there, not in the header. Do not delete or move them.
+- The logo block, its size and image. The size is set by the theme so desktop and mobile match the design. To change the logo, replace `assets/img/logo.png` in the theme (ask the developer).
+- The currency switcher shortcode `[yaycurrency-switcher]`. It prints nothing if the currency plugin is off.
+- The Account and Mini-cart blocks and the group/row structure around them.
+- "Clear customizations" is safe if something breaks: it restores the file from the theme.

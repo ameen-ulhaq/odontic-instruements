@@ -25,7 +25,19 @@ add_action( 'wp_enqueue_scripts', function () {
 
 add_action( 'after_setup_theme', function () {
 	add_editor_style( 'style.css' );
+	add_editor_style( 'assets/css/editor.css' ); // editor-only fixes (logo size, shortcode label, block placeholders)
 } );
+
+// Client-side placeholders for the server-rendered blocks (editor only). Registered before the blocks.
+add_action( 'init', function () {
+	wp_register_script(
+		'odontic-editor-blocks',
+		get_theme_file_uri( 'assets/js/editor-blocks.js' ),
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor' ),
+		filemtime( get_theme_file_path( 'assets/js/editor-blocks.js' ) ),
+		true
+	);
+}, 5 );
 
 // Custom part 1: mega menu.
 add_action( 'init', function () {

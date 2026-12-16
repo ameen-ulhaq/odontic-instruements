@@ -1,0 +1,49 @@
+/* Editor-only fixes. style.css is already loaded in the editor (add_editor_style); this file only
+   corrects things the editor changes by itself. Nothing here is loaded on the front end. */
+
+/* The editor puts style="height:auto" on the logo image, which beats the stylesheet. Use the front-end sizes. */
+.editor-styles-wrapper .odt-logo img {
+	height: 46px !important;
+	width: auto !important;
+	max-width: none;
+}
+.editor-styles-wrapper .odt-logo--footer img {
+	height: 54px !important;
+}
+
+/* [yaycurrency-switcher] shortcode: show a small label instead of the raw text box. */
+.editor-styles-wrapper .odt-topbar__right .wp-block-shortcode > * {
+	display: none;
+}
+.editor-styles-wrapper .odt-topbar__right .wp-block-shortcode::before {
+	content: "Currency switcher";
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1px dashed currentColor;
+	border-radius: 4px;
+	font-size: 11px;
+	line-height: 1.6;
+	opacity: 0.75;
+	white-space: nowrap;
+}
+
+/* Placeholder card for server-rendered blocks. */
+.odt-ed-ph {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 140px;
+	padding: 8px 12px;
+	border: 1px dashed #8c96a4;
+	border-radius: 6px;
+	background: #f6f8fb;
+	color: #03112d;
+	font-size: 12px;
+	line-height: 1.4;
+}
+.odt-ed-ph strong {
+	font-size: 12px;
+}
+.odt-ed-ph span {
+	color: #66758b;
+}
