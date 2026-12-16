@@ -455,53 +455,69 @@ body.odt-noscroll {
 .odt-subscribe {
 	flex: 1 1 420px;
 	min-width: 0;
-	max-width: 560px;
+	max-width: 600px;
 	margin: 0;
 }
-.odt-subscribe .mailpoet_form {
+/* Newsletter form (Fluent Forms form 7): joined email + button, consent row, one reserved status line. */
+.odt-subscribe {
+	position: relative;
+}
+.odt-subscribe .fluentform {
+	position: relative;
+	margin: 0;
+}
+.odt-subscribe form.frm-fluent-form > fieldset {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: "email submit" "consent consent";
+	row-gap: 8px;
+}
+.odt-subscribe .odt-ff-email { grid-area: email; margin: 0; }
+.odt-subscribe .odt-ff-submit { grid-area: submit; margin: 0; }
+.odt-subscribe .odt-ff-consent { grid-area: consent; margin: 0; }
+.odt-subscribe .odt-ff-email .ff-el-input--label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
 	padding: 0;
-	margin: 0;
-}
-.odt-subscribe form.mailpoet_form {
-	display: flex;
-	flex-wrap: wrap;
-	height: 52px;
-	box-sizing: border-box;
-	border: 2px solid var(--wp--preset--color--navy);
-	border-radius: 8px;
 	overflow: hidden;
-	background: #fff;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
-.odt-subscribe .mailpoet_paragraph {
-	margin: 0 !important;
-	line-height: 1;
-	display: flex;
-}
-.odt-subscribe .mailpoet_paragraph:first-of-type {
-	flex: 1;
-	min-width: 0;
-}
-.odt-subscribe .mailpoet_text {
-	width: 100% !important;
-	height: 100%;
+.odt-subscribe .odt-ff-email .ff-el-input--content { margin: 0; }
+.odt-subscribe .odt-ff-email .ff-el-form-control {
 	box-sizing: border-box;
-	border: 0 !important;
-	outline: 0;
-	border-radius: 0 !important;
-	padding: 0 16px !important;
+	width: 100%;
+	height: 52px;
+	margin: 0;
+	padding: 0 16px;
+	border: 2px solid var(--wp--preset--color--navy);
+	border-right: 0;
+	border-radius: 8px 0 0 8px;
+	background: #fff;
+	color: var(--wp--preset--color--ink);
 	font-family: inherit;
 	font-size: 14px;
-	background: transparent;
+	box-shadow: none;
 }
-.odt-subscribe form.mailpoet_form:focus-within {
-	border-color: var(--wp--preset--color--green);
-	box-shadow: 0 0 0 3px rgba(11, 122, 82, 0.15);
+.odt-subscribe .odt-ff-email .ff-el-form-control::placeholder { color: #5B6A80; opacity: 1; }
+.odt-subscribe .ff-el-form-control:focus,
+.odt-subscribe .ff-btn-submit:focus-visible,
+.odt-subscribe .ff_gdpr_field:focus-visible {
+	outline: 3px solid var(--wp--preset--color--green);
+	outline-offset: 2px;
 }
-.odt-subscribe .mailpoet_submit {
-	height: 100%;
+.odt-subscribe .odt-ff-email .ff-el-form-control:focus { border-color: var(--wp--preset--color--green); }
+.odt-subscribe .ff-btn-submit {
+	box-sizing: border-box;
+	height: 52px;
+	min-width: 44px;
 	margin: 0;
-	border: 0 !important;
-	border-radius: 0 !important;
+	padding: 0 26px;
+	border: 2px solid var(--wp--preset--color--navy);
+	border-left: 0;
+	border-radius: 0 8px 8px 0;
 	background: var(--wp--preset--color--blue);
 	color: #fff;
 	font-family: inherit;
@@ -509,30 +525,54 @@ body.odt-noscroll {
 	font-size: 13px;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	padding: 0 26px;
 	cursor: pointer;
 }
-.odt-subscribe .mailpoet_submit:hover {
-	background: #fff;
-	color: var(--wp--preset--color--blue);
+.odt-subscribe .ff-btn-submit:hover { background: #fff; color: var(--wp--preset--color--blue); }
+.odt-subscribe .fluentform .ff-el-tc label.ff_tc_label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	margin: 0;
+	cursor: pointer;
+	color: var(--wp--preset--color--slate);
+	font-size: 12.5px;
+	font-weight: 500;
+	line-height: 1.45;
 }
-.odt-subscribe .mailpoet_form_loading {
-	display: none;
+.odt-subscribe .fluentform .ff-el-tc .ff_tc_checkbox { display: flex; flex: 0 0 auto; padding: 0; }
+.odt-subscribe .fluentform .ff-el-tc .ff_t_c { display: block; margin: 0; padding: 0; }
+.odt-subscribe .ff-el-tc .ff_gdpr_field {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: var(--wp--preset--color--green);
 }
-.odt-subscribe .mailpoet_message {
-	flex-basis: 100%;
+.odt-subscribe .ff-el-group.ff-el-is-error .ff-el-form-control { border-color: #B3261E; }
+/* Status line: hangs into the band's own bottom padding, so success and error text never move the page. */
+.odt-subscribe .ff-errors-in-stack,
+.odt-subscribe .ff-message-success {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 100%;
+	margin: 4px 0 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
 	font-size: 13px;
-	padding: 8px 16px !important;
-	background: #fff;
+	line-height: 1.4;
+	font-weight: 600;
 }
-.odt-subscribe .mailpoet_validate_success {
-	color: var(--wp--preset--color--green);
-	margin: 0;
-}
-.odt-subscribe .mailpoet_validate_error {
-	color: #b3261e;
-	margin: 0;
-}
+.odt-subscribe .ff-errors-in-stack { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.odt-subscribe .ff-errors-in-stack .error,
+.odt-subscribe .ff-errors-in-stack .text-danger { margin: 0; color: #B3261E; }
+.odt-subscribe .ff-message-success { color: var(--wp--preset--color--green-dark); }
+.odt-subscribe .ff-message-success p { margin: 0; }
+.odt-nl-notice { margin: 0 0 8px; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.odt-nl-notice--ok { color: var(--wp--preset--color--green-dark); }
+.odt-nl-notice--error { color: #B3261E; }
 .odt-footer .odt-wrap {
 	padding: 64px 24px 0;
 }
@@ -1584,12 +1624,6 @@ main.is-flush > * { margin-block-start: 0 !important; }
 .odt-trust__item { padding: 20px 20px; }
 .odt-hero { min-height: 472px !important; }
 
-.odt-subscribe form.mailpoet_form { flex-wrap: nowrap; align-items: stretch; }
-.odt-subscribe .mailpoet_paragraph { height: 100%; align-items: stretch; }
-.odt-subscribe .mailpoet_paragraph:first-of-type { flex: 1 1 auto; }
-.odt-subscribe .mailpoet_text, .odt-subscribe .mailpoet_submit { height: 100% !important; margin: 0 !important; }
-.odt-subscribe .mailpoet_message { position: absolute; }
-.odt-subscribe { position: relative; }
 .odt-about { gap: 40px; }
 .odt-review { padding: 20px; gap: 12px; }
 .odt-reviews { margin-top: 16px; }
@@ -1847,17 +1881,13 @@ main.is-flush > * { margin-block-start: 0 !important; }
 	.odt-reviews > .wp-block-column { flex: 0 0 290px !important; scroll-snap-align: start; }
 	.odt-review { padding: 22px 22px 18px; }
 	/* newsletter: stacked form */
-	.odt-subscribe form.mailpoet_form { flex-direction: column; height: auto; border: 0; overflow: visible; background: transparent; gap: 12px; box-shadow: none !important; }
-	.odt-subscribe .mailpoet_paragraph { height: auto; }
-	.odt-subscribe .mailpoet_paragraph:first-of-type { flex: none; }
-	.odt-subscribe .mailpoet_text { height: 48px !important; border: 2px solid var(--wp--preset--color--navy) !important; border-radius: 8px !important; background: #fff; }
-	.odt-subscribe .mailpoet_submit { width: 100%; height: 48px !important; border-radius: 8px !important; }
-	.odt-subscribe .mailpoet_message { position: static; }
+	.odt-subscribe form.frm-fluent-form > fieldset { grid-template-columns: minmax(0, 1fr); grid-template-areas: "email" "submit" "consent"; row-gap: 12px; }
+	.odt-subscribe .odt-ff-email .ff-el-form-control { height: 48px; border: 2px solid var(--wp--preset--color--navy); border-radius: 8px; }
+	.odt-subscribe .ff-btn-submit { width: 100%; height: 48px; border: 2px solid var(--wp--preset--color--navy); border-radius: 8px; }
 }
 
 /* round 3b: mobile height tuning */
 @media (max-width: 781px) { .odt-footer__acc:not([open]) > :not(summary) { display: none; } }
-.odt-subscribe .mailpoet_text, .odt-subscribe .mailpoet_submit { font-family: inherit !important; }
 @media (max-width: 781px) {
 	.odt-hero .wp-block-cover__inner-container { padding: 20px 20px 22px; }
 	.odt-hero__content { gap: 14px; }
@@ -1881,9 +1911,6 @@ main.is-flush > * { margin-block-start: 0 !important; }
 	.odt-newsletter .odt-wrap { padding: 28px 16px 30px; }
 }
 
-.odt-subscribe .mailpoet_text, .odt-subscribe .mailpoet_submit, .odt-subscribe .mailpoet_message { font-family: var(--wp--preset--font-family--montserrat, Montserrat, system-ui, sans-serif) !important; }
-.odt-subscribe .mailpoet_message { background: transparent !important; padding: 0 !important; }
-.odt-subscribe .mailpoet_text { font-size: 14px !important; }
 @media (max-width: 781px) { .odt-footer__acc summary { padding: 12px 0; } }
 
 /* Mini-cart stays visible on Cart and Checkout (design shows it) */
@@ -1898,8 +1925,6 @@ main.is-flush > * { margin-block-start: 0 !important; }
 	.odt-footer .odt-wrap { padding-top: 39px; }
 	.odt-newsletter .odt-wrap { padding: 24px 16px 44px; }
 	.odt-newsletter__inner { gap: 8px !important; }
-	.odt-subscribe .mailpoet_message { display: none; }
-	.odt-subscribe form.mailpoet_form { margin: 0; }
 }
 
 /* add to cart: one fixed height in every state (idle, loading, added) */
