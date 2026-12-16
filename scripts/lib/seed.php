@@ -40,6 +40,7 @@ if ( $purge ) {
 }
 
 /* ---------- seed ---------- */
+update_option( 'woocommerce_coming_soon', 'no' ); // dev/staging only: show the storefront to test it (setup never changes this)
 require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/file.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -76,6 +77,7 @@ $simple = function ( $name, $sku, $price, $slug, $extra = array() ) use ( $img, 
 		$p->set_sale_price( $extra['sale'] );
 	}
 	$id = $p->save();
+	update_post_meta( $id, '_dev_sample', 1 );
 	$p->set_image_id( $img( 'product-forceps.jpg', $id ) );
 	$p->save();
 	update_post_meta( $id, '_odt_condition', 'New' );
@@ -85,7 +87,7 @@ $simple = function ( $name, $sku, $price, $slug, $extra = array() ) use ( $img, 
 };
 
 /* Flagship variable product: pa_instrument variations. */
-$sets = array( array( 'Upper universal', 'upper-universal', 34.5 ), array( 'Upper molar, left', 'upper-molar-left', 36 ), array( 'Upper molar, right', 'upper-molar-right', 36 ) );
+$sets = array( array( 'Upper universal', 'upper-universal', 34.5, 'UU' ), array( 'Upper molar, left', 'upper-molar-left', 36, 'UML' ), array( 'Upper molar, right', 'upper-molar-right', 36, 'UMR' ) );
 $attr = new WC_Product_Attribute();
 $attr->set_id( wc_attribute_taxonomy_id_by_name( 'instrument' ) );
 $attr->set_name( 'pa_instrument' );
@@ -104,6 +106,7 @@ $v->set_attributes( array( $attr ) );
 $v->set_default_attributes( array( 'pa_instrument' => 'upper-universal' ) );
 $v->set_category_ids( $cat( 'extraction-instruments' ) );
 $pid = $v->save();
+update_post_meta( $pid, '_dev_sample', 1 ); // flag first so a failed run is still purgeable
 $v->set_image_id( $img( 'product-forceps.jpg', $pid ) );
 $v->save();
 foreach ( $sets as $s ) {
@@ -111,7 +114,7 @@ foreach ( $sets as $s ) {
 	$var->set_parent_id( $pid );
 	$var->set_attributes( array( 'pa_instrument' => $s[1] ) );
 	$var->set_regular_price( $s[2] );
-	$var->set_sku( 'ODX-EXF-' . strtoupper( substr( $s[1], 6, 3 ) ) );
+	$var->set_sku( 'ODX-EXF-' . $s[3] );
 	$var->set_manage_stock( false );
 	$var->set_stock_status( 'instock' );
 	$vid = $var->save();

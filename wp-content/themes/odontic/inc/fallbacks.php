@@ -48,3 +48,10 @@ add_action( 'admin_notices', function () {
 	}
 	echo '<div class="notice notice-error"><p><strong>Odontic theme:</strong> the <em>Odontic Core</em> plugin is not active. Multi-buy, product filters, order currency data and the product page settings are off until it is activated.</p></div>';
 } );
+
+/* The header and mobile menu print [yaycurrency-switcher]. Without YayCurrency, print nothing instead of the raw tag. */
+add_action( 'init', function () {
+	if ( ! shortcode_exists( 'yaycurrency-switcher' ) ) {
+		add_shortcode( 'yaycurrency-switcher', '__return_empty_string' );
+	}
+}, 99 );

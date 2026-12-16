@@ -13,7 +13,6 @@
   <rule ref="WordPress-Core">
     <exclude name="WordPress.Files.FileName"/>
     <exclude name="Generic.Formatting.MultipleStatementAlignment"/>
-    <exclude name="WordPress.PHP.DisallowShortTernary"/>
     <exclude name="Universal.Operators.DisallowShortTernary"/>
   </rule>
   <rule ref="WordPress.WP.I18n">

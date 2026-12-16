@@ -26,6 +26,7 @@ Tick each item on **staging first**, then on production. Details of the sample c
 
 ## Platform
 - [ ] `WP_ENVIRONMENT_TYPE=production`, `WP_DEBUG` off, `DISALLOW_FILE_EDIT`, force SSL, unique salts (see DEPLOYMENT.md > Configuration).
+- [ ] WooCommerce > Settings > Site visibility: switch off "Coming soon" at launch (a fresh WooCommerce site is in coming-soon mode; `scripts/setup` never changes it, `scripts/seed` turns it off for dev/staging).
 - [ ] Permalinks saved, XML sitemap and robots reviewed, search engines allowed only at launch.
 - [ ] Backups running and a restore tested (DEPLOYMENT.md > Backups).
 - [ ] Premium plugin licences registered to the client's account (PREMIUM_PLUGINS.md).
