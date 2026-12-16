@@ -16,9 +16,9 @@ for p in odontic-core woocommerce fluentform woocommerce-gateway-stripe woocomme
   fi
 done
 
-# Fluent forms 3 (wholesale), 4 (quote), 6 (contact): created only when missing; ids are referenced by blocks.
+# Fluent forms 3 (wholesale), 4 (quote), 6 (contact), 7 (newsletter): created only when missing; ids are referenced by blocks.
 if run plugin is-active fluentform "$@" 2>/dev/null; then
-  for f in wholesale quote contact; do
+  for f in wholesale quote contact newsletter; do
     run eval-file "$HERE/content/forms/$f.php" "$@"
   done
 fi
