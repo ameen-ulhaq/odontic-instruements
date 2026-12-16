@@ -27,3 +27,16 @@ jobs:
           WP_PATH: ${{ vars.WP_PATH }}          # TODO e.g. /var/www/staging
           WP_CLI: ${{ vars.WP_CLI }}            # TODO e.g. /usr/local/bin/wp
           PHP_BIN: ${{ vars.PHP_BIN }}          # TODO optional e.g. php8.2
+      - name: Staging lock (noindex + basic auth)
+        # Credentials come from GitHub secrets and travel over SSH stdin, never on a command line or in the repo.
+        run: |
+          printf '%s\n%s\n' "$STAGING_USER" "$STAGING_PASS" | ssh -p "${SSH_PORT:-22}" "$SSH_USER@$SSH_HOST" \
+            "cd '$WP_PATH' && read -r STAGING_USER && read -r STAGING_PASS && export STAGING_USER STAGING_PASS WP_CLI='${WP_CLI:-wp}' && bash scripts/staging-lock on"
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          WP_PATH: ${{ vars.WP_PATH }}
+          WP_CLI: ${{ vars.WP_CLI }}
+          STAGING_USER: ${{ secrets.STAGING_BASIC_USER }}   # TODO secret
+          STAGING_PASS: ${{ secrets.STAGING_BASIC_PASS }}   # TODO secret

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Staging protection: noindex + HTTP basic auth in front of the whole site.
+# Usage: scripts/staging-lock on|off|status [wp args like --path=...]
+#   on      needs STAGING_USER and STAGING_PASS in the environment (GitHub secrets, never the repo).
+#           Sets blog_public=0 and writes ODONTIC_STAGING_USER / ODONTIC_STAGING_PASS_HASH to wp-config.php.
+#           The odontic-core plugin then asks for basic auth and sends X-Robots-Tag: noindex.
+#   off     removes the two constants and sets blog_public=1 (staging only; for production use PRE_LAUNCH).
+# Refuses to run when the environment type is production (checked here and by the site itself).
+set -euo pipefail
+WP="${WP_CLI:-wp}"
+CMD="${1:-status}"; [ $# -gt 0 ] && shift
+if [ "${WP_ENVIRONMENT_TYPE:-}" = "production" ]; then echo "Refusing to run on production." >&2; exit 1; fi
+ENVT="$($WP eval 'echo wp_get_environment_type();' "$@" 2>/dev/null || true)"
+if [ "$ENVT" = "production" ]; then echo "Refusing to run on production." >&2; exit 1; fi
+case "$CMD" in
+  on)
+    : "${STAGING_USER:?STAGING_USER is required (use a GitHub secret)}"
+    : "${STAGING_PASS:?STAGING_PASS is required (use a GitHub secret)}"
+    if [ "$ENVT" != "staging" ]; then echo "Auth gate needs WP_ENVIRONMENT_TYPE=staging (found: $ENVT). Only noindex will apply." >&2; fi
+    HASH="$(STAGING_PASS="$STAGING_PASS" $WP eval 'echo wp_hash_password( getenv( "STAGING_PASS" ) );' "$@")"
+    $WP config set ODONTIC_STAGING_USER "$STAGING_USER" --type=constant "$@"
+    $WP config set ODONTIC_STAGING_PASS_HASH "$HASH" --type=constant "$@"
+    $WP option update blog_public 0 "$@"
+    echo "staging lock ON (environment: $ENVT)"
+    ;;
+  off)
+    $WP config delete ODONTIC_STAGING_USER "$@" || true
+    $WP config delete ODONTIC_STAGING_PASS_HASH "$@" || true
+    $WP option update blog_public 1 "$@"
+    echo "staging lock OFF. X-Robots-Tag stays on every non-production environment until WP_ENVIRONMENT_TYPE=production."
+    ;;
+  status)
+    echo "environment: $ENVT"
+    echo "blog_public: $($WP option get blog_public "$@")"
+    $WP eval 'echo "auth constants: " . ( defined( "ODONTIC_STAGING_USER" ) && defined( "ODONTIC_STAGING_PASS_HASH" ) ? "set" : "not set" ) . "\n";' "$@"
+    ;;
+  *) echo "Usage: scripts/staging-lock on|off|status" >&2; exit 2 ;;
+esac

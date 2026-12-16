@@ -27,6 +27,8 @@ Option B layout (one-time setup on the server): `$BASE/releases/<id>/`, `$BASE/c
 | `WP_PATH` | variable | `/var/www/staging` | TODO |
 | `WP_CLI` | variable | `/usr/local/bin/wp` | TODO |
 | `PHP_BIN` | variable | `php8.2` (optional) | TODO |
+| `STAGING_BASIC_USER` | secret (staging only) | any user name | TODO |
+| `STAGING_BASIC_PASS` | secret (staging only) | long random password | TODO |
 | `BASE` (option B) | variable | `/var/www/odontic` | TODO |
 
 Production uses the same names in the `production` environment, with **Required reviewers** (manual approval). The production workflow is `workflow_dispatch` only and refuses to run from any branch but `main`.
@@ -72,8 +74,21 @@ Automatic updates: WordPress minor releases automatic. Major core, WooCommerce a
    ```
 4. **Anonymise customers and orders on non-production copies** (`scripts/anonymise`: replaces names, emails, phones, addresses and order notes, removes payment gateway keys, blocks outgoing mail, sets `blog_public=0`). Without it, treat the copy as personal data.
 5. Never push a local database over a live shop. Never run `wp db import` or `wp db reset` on production except for a documented restore.
-6. Staging: `blog_public=0`, payment gateways in test mode.
+6. Staging: `blog_public=0`, noindex header, basic auth, payment gateways in test mode (see Staging protection).
 7. Studio uses SQLite, servers use MySQL/MariaDB: move data with `wp export`/WXR or a `site_export` .sql for a MySQL host, not by copying `.ht.sqlite`.
+
+## Staging protection
+Staging must never be indexed or publicly browsable (it holds copies of the shop and, until anonymised, customer data). Three layers, all applied by `scripts/staging-lock on`:
+1. **Search engines discouraged:** `blog_public = 0`.
+2. **`X-Robots-Tag: noindex, nofollow`** on every response. `odontic-core` sends it on every environment that is not `production`, so it needs no setup and disappears by itself when `WP_ENVIRONMENT_TYPE=production`.
+3. **HTTP basic auth in front of the whole site.** `scripts/staging-lock on` reads `STAGING_USER` and `STAGING_PASS` from the environment, stores the user and a password *hash* as constants (`ODONTIC_STAGING_USER`, `ODONTIC_STAGING_PASS_HASH`) in the server's `wp-config.php`, and `odontic-core` then asks for the login. The gate only runs when `WP_ENVIRONMENT_TYPE` is `staging`. WP-CLI, cron and `wc-api` webhooks are exempt so staging still works.
+   - The staging workflow runs it after every deploy. The credentials are the GitHub secrets `STAGING_BASIC_USER` and `STAGING_BASIC_PASS` and travel over SSH stdin, never on a command line or in the repo.
+   - Alternative if the host offers it: server-level basic auth (`.htpasswd` outside the web root, kept on the server). It protects static files too. If you use it, the PHP gate can stay off by not setting the secrets.
+   - Commands: `scripts/staging-lock status`, `scripts/staging-lock on`, `scripts/staging-lock off`. It exits with "Refusing to run on production." on production.
+
+Test the lock: `curl -I https://staging.example.com/` returns `401` without credentials and the `X-Robots-Tag` header; with `-u user:pass` it returns `200`.
+
+**At launch:** production has no lock (its own `wp-config.php`). If production was seeded from a staging database, `blog_public` is still `0`: set it to `1` and confirm (PRE_LAUNCH).
 
 ## Backups and rollback
 - Daily database and weekly files backups at the host (or a backup plugin), kept off-server. Restore tested before launch and every quarter.

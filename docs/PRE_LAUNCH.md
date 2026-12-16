@@ -31,3 +31,25 @@ Tick each item on **staging first**, then on production. Details of the sample c
 - [ ] Backups running and a restore tested (DEPLOYMENT.md > Backups).
 - [ ] Premium plugin licences registered to the client's account (PREMIUM_PLUGINS.md).
 - [ ] Run the performance and SEO audits on the production URL.
+
+## Staging protection and launch
+- [ ] Remove all staging protection at launch: no `ODONTIC_STAGING_USER` / `ODONTIC_STAGING_PASS_HASH` constants in the production `wp-config.php`, no server basic auth on the production domain, `STAGING_BASIC_*` secrets only in the `staging` environment.
+- [ ] `WP_ENVIRONMENT_TYPE` is `production` (then `odontic-core` stops sending `X-Robots-Tag: noindex`).
+- [ ] Settings > Reading: "Discourage search engines" is OFF (`wp option get blog_public` returns `1`), especially if production was seeded from staging.
+- [ ] Confirm production is indexable: `curl -I https://<domain>/` has no `X-Robots-Tag: noindex` and returns 200 without credentials; `robots.txt` does not disallow `/`; submit the sitemap in Search Console.
+
+## Accounts, licences and plugins
+- [ ] Confirm the YayCurrency licence type (free or Pro) and that it is held by the client. Confirm "checkout in the selected currency" works on the production licence.
+- [ ] Stripe, PayPal and Cloudflare accounts are owned by the client; the developer is added as a user.
+- [ ] Run the currency plugin comparison (u2code, psmwoo, YayCurrency) on the real Cart and Checkout blocks with USD, CAD and EUR before choosing for production.
+- [ ] Check Turnstile, SMTP and the full MailPoet flow (subscribe, confirmation email, unsubscribe).
+
+## Sample data and test records
+- [ ] Delete test orders #193, #195, #197, #198, #199, #202 and dev coupon #196.
+- [ ] Run `scripts/seed purge` to remove all `_dev_sample` data (never run on production; run it on staging before it seeds production).
+- [ ] Disable the Bank transfer (BACS) gateway.
+
+## Real client content
+- [ ] Real shipping zones and free-shipping thresholds; real FX source.
+- [ ] Real contact and wholesale email addresses; footer address, phone and hours.
+- [ ] Real product photos. The two example gallery images show another company's branding and must be replaced.
