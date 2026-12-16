@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'ODONTIC_CORE_VERSION', '1.0.0' );
 
 // Same load order the theme used before the move.
-foreach ( array( 'taxonomies', 'highlights', 'pdp-settings', 'multibuy', 'currency', 'catalog-data', 'staging' ) as $odontic_core_file ) {
+foreach ( array( 'taxonomies', 'highlights', 'pdp-settings', 'multibuy', 'currency', 'catalog-data', 'staging', 'newsletter' ) as $odontic_core_file ) {
 	require_once __DIR__ . '/inc/' . $odontic_core_file . '.php';
 }
 unset( $odontic_core_file );
