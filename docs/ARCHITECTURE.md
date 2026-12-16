@@ -48,3 +48,7 @@ Studio uses SQLite; staging/production use MySQL/MariaDB. Avoid raw SQL in code;
 ## Design docs
 
 `DESIGN_HANDOFF.md` (the original spec, formerly CLAUDE.md) and `PAGE_MAP.md` describe the design. Paths in them that start with `handoff/` refer to the design export that is kept outside git (about 100 MB of boards and screenshots). Keep that export in shared storage, or add it with Git LFS if the team wants it versioned.
+
+## Planned (not done yet)
+- Run `phpcbf` once as a separate, style-only commit (WPCS currently reports about 1230 mostly auto-fixable findings; `scripts/lint` treats them as advisory).
+- Wire SMTP and the other `ODONTIC_*` constants (Stripe, PayPal, Turnstile, FX source) from `wp-config.php`. Today nothing reads them; keys are entered in wp-admin.
