@@ -51,6 +51,9 @@ add_action(
 			( new \FluentForm\App\Services\Form\SubmissionHandlerService() )->handleSubmission( $data, $id );
 		} catch ( \FluentForm\Framework\Validator\ValidationException $e ) {
 			$errors = (array) $e->errors();
+			if ( isset( $errors['errors'] ) && is_array( $errors['errors'] ) ) {
+				$errors = $errors['errors']; // Fluent Forms wraps field errors in an "errors" key.
+			}
 			$status = isset( $errors['email'] ) ? 'email' : ( isset( $errors['consent'] ) ? 'consent' : 'error' );
 		} catch ( \Throwable $e ) {
 			$status = 'error';
@@ -63,6 +66,14 @@ add_action(
 	1
 );
 
+/**
+ * With JavaScript, show Fluent Forms' inline messages instead of the browser's pop-up.
+ * Without JavaScript this never runs, so the browser's own check stays as the fallback.
+ */
+function odontic_newsletter_novalidate() {
+	wp_print_inline_script_tag( "document.querySelectorAll('form.fluent_form_" . (int) ODONTIC_NEWSLETTER_FORM_ID . "').forEach(function(f){f.noValidate=true;});" );
+}
+
 // Print the status line above the form after a no-JS submit.
 add_action(
 	'fluentform/before_form_render',
@@ -70,6 +81,7 @@ add_action(
 		if ( ! isset( $form->id ) || (int) $form->id !== (int) ODONTIC_NEWSLETTER_FORM_ID ) {
 			return;
 		}
+		add_action( 'wp_footer', 'odontic_newsletter_novalidate', 100 );
 		$key      = isset( $_GET['odt_nl'] ) ? sanitize_key( wp_unslash( $_GET['odt_nl'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only status flag.
 		$messages = odontic_newsletter_messages();
 		if ( '' === $key || ! isset( $messages[ $key ] ) ) {
