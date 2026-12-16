@@ -64,3 +64,10 @@ Open Appearance > Editor > Patterns/Template parts > Header. The editor shows gr
 - The currency switcher shortcode `[yaycurrency-switcher]`. It prints nothing if the currency plugin is off.
 - The Account and Mini-cart blocks and the group/row structure around them.
 - "Clear customizations" is safe if something breaks: it restores the file from the theme.
+
+## Newsletter signups
+
+- **Where to see them**: Fluent Forms > Entries, then choose the form "Newsletter signup" (ID 7). Each entry shows the email, the consent tick and the date. A notification email also goes to the site admin address.
+- **Export CSV**: Fluent Forms > Entries > pick the form > Export, then choose CSV (XLSX, ODS and JSON are also offered). Export is part of the free plugin. Only contact people whose `consent` is ticked.
+- **Remove someone**: on request (an email to the shop contact address), open their entry in Fluent Forms > Entries and delete it. Unsubscribes and marketing emails are handled manually until a CRM is connected, so also remove them from any list you keep outside the site.
+- Connecting a CRM later and what needs Pro: `docs/NEWSLETTER.md`.

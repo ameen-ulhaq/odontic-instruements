@@ -20,7 +20,7 @@ Option keys `odontic_pdp`, `odontic_spec_groups`; meta keys `_odt_condition`, `_
 
 ## Fluent Forms ids
 
-Blocks reference forms by id: 3 wholesale enquiry (Shop), 4 wholesale quote (product dialog, option `odontic_pdp[quote_form]`), 6 Contact. `scripts/content/forms/*.php` create them with those ids when missing.
+Blocks reference forms by id: 3 wholesale enquiry (Shop), 7 newsletter signup (footer band, see `docs/NEWSLETTER.md`), 4 wholesale quote (product dialog, option `odontic_pdp[quote_form]`), 6 Contact. `scripts/content/forms/*.php` create them with those ids when missing.
 
 ## Local development outside WordPress Studio
 

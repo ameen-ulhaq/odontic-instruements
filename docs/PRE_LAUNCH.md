@@ -29,9 +29,12 @@ The single list of test and sample data. Other sections point here instead of re
 
 ## Email, forms, spam
 - [ ] SMTP plugin or transactional provider configured; order email store address set.
-- [ ] Fluent Forms 3, 4, 6: recipient addresses set to the client's inbox.
+- [ ] Fluent Forms 3, 4, 6, 7: recipient addresses set to the client's inbox.
 - [ ] Cloudflare Turnstile keys (client account) added to Fluent Forms.
-- [ ] MailPoet sender and double opt-in confirmation tested.
+- [ ] Newsletter signup (Fluent Forms ID 7) tested end to end: submit with and without JavaScript, check the entry in Fluent Forms > Entries and the success and error messages.
+- [ ] SMTP delivers the newsletter signup notification to the client's inbox (the site admin email).
+- [ ] Legal text agreed with the client: privacy policy link and wording, and how unsubscribe requests are handled.
+- [ ] Decision: Unsubscribe and marketing emails are handled manually until a CRM is connected. The consent checkbox and the stored entries are the record of consent. (To connect a CRM later, see `docs/NEWSLETTER.md`.)
 
 ## Platform
 - [ ] `WP_ENVIRONMENT_TYPE=production`, `WP_DEBUG` off, `DISALLOW_FILE_EDIT`, force SSL, unique salts (see DEPLOYMENT.md > Configuration).
@@ -51,7 +54,7 @@ The single list of test and sample data. Other sections point here instead of re
 - [ ] Confirm the YayCurrency licence type (free or Pro) and that it is held by the client. Confirm "checkout in the selected currency" works on the production licence.
 - [ ] Stripe, PayPal and Cloudflare accounts are owned by the client; the developer is added as a user.
 - [ ] Run the currency plugin comparison (u2code, psmwoo, YayCurrency) on the real Cart and Checkout blocks with USD, CAD and EUR before choosing for production.
-- [ ] Check Turnstile, SMTP and the full MailPoet flow (subscribe, confirmation email, unsubscribe).
+- [ ] Check Turnstile and SMTP (see Email, forms, spam above for the newsletter form).
 
 ## Real client content
 - [ ] Real shipping zones and free-shipping thresholds; real FX source.
