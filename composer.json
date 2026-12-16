@@ -11,7 +11,6 @@
     "composer/installers": "^2.2",
     "wpackagist-plugin/woocommerce": "^11.3",
     "wpackagist-plugin/fluentform": "^7.0",
-    "wpackagist-plugin/mailpoet": "^5.48",
     "wpackagist-plugin/woocommerce-gateway-stripe": "^11.3",
     "wpackagist-plugin/woocommerce-paypal-payments": "^4.2"
   },

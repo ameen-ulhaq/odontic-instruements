@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c690359cb65504fb488e19aefe21b68e",
+    "content-hash": "3aa083e710c8b89bd9253aa6f21ee641",
     "packages": [
         {
             "name": "composer/installers",
@@ -164,24 +164,6 @@
             },
             "type": "wordpress-plugin",
             "homepage": "https://wordpress.org/plugins/fluentform/"
-        },
-        {
-            "name": "wpackagist-plugin/mailpoet",
-            "version": "5.48.0",
-            "source": {
-                "type": "svn",
-                "url": "https://plugins.svn.wordpress.org/mailpoet/",
-                "reference": "tags/5.48.0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/mailpoet.5.48.0.zip"
-            },
-            "require": {
-                "composer/installers": "^1.0 || ^2.0"
-            },
-            "type": "wordpress-plugin",
-            "homepage": "https://wordpress.org/plugins/mailpoet/"
         },
         {
             "name": "wpackagist-plugin/woocommerce",
