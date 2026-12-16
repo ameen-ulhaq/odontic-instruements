@@ -1,0 +1,10 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "odontic/category-directory",
+	"title": "Category directory",
+	"category": "woocommerce",
+	"description": "Jump chips for each top-level category, then every category with its subcategories. Reads the live category tree.",
+	"supports": { "html": false, "align": false },
+	"render": "file:./render.php"
+}

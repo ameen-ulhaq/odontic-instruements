@@ -1,0 +1,11 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "odontic/policy-toc",
+	"title": "Page contents (TOC)",
+	"category": "design",
+	"description": "Table of contents built from the level 2 headings of the current page. Sticky card on desktop, collapsible on mobile.",
+	"usesContext": [ "postId" ],
+	"supports": { "html": false, "align": false },
+	"render": "file:./render.php"
+}

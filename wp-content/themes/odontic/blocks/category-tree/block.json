@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "odontic/category-tree",
+	"title": "Category tree filter",
+	"category": "woocommerce",
+	"description": "Product categories as a tree: All products, top-level rows with a chevron, subcategories as checkboxes (?odt_cat=slug,slug).",
+	"attributes": { "heading": { "type": "string", "default": "Category" } },
+	"supports": { "html": false, "align": false },
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

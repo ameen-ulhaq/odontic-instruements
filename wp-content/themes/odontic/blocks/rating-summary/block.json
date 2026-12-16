@@ -1,0 +1,11 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "odontic/rating-summary",
+	"title": "Rating summary",
+	"category": "woocommerce",
+	"description": "Average rating, star row and 5 to 1 star distribution bars for the current product.",
+	"usesContext": [ "postId" ],
+	"supports": { "html": false, "align": false },
+	"render": "file:./render.php"
+}

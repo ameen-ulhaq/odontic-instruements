@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# PHP syntax lint (always) and WordPress Coding Standards (when composer dev deps are installed).
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+fail=0
+while IFS= read -r f; do
+  php -l "$f" >/dev/null || { echo "SYNTAX: $f"; fail=1; }
+done < <(find wp-content/themes/odontic wp-content/plugins/odontic-core scripts -name '*.php' -not -path '*/vendor/*')
+for f in scripts/setup scripts/seed scripts/lint scripts/deploy-*; do [ -f "$f" ] && { bash -n "$f" || fail=1; }; done
+echo "php -l: $([ $fail = 0 ] && echo ok || echo FAILED)"
+if [ -x vendor/bin/phpcs ]; then
+  vendor/bin/phpcs || fail=1
+else
+  echo "phpcs not installed (run: composer install). Skipping WPCS."
+fi
+exit $fail

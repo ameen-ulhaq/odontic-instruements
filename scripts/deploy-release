@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Option B: symlink releases with instant rollback. Needs a VPS/dedicated host where you control the filesystem.
+# Server layout:
+#   $BASE/releases/<id>/{wp-content/..., scripts/}   (this script uploads here)
+#   $BASE/current -> releases/<id>                    (atomic switch)
+#   $WP_PATH/wp-content/themes/odontic  -> $BASE/current/wp-content/themes/odontic   (one-time symlinks, see docs/DEPLOYMENT.md)
+# Env: SSH_HOST SSH_USER SSH_PORT BASE WP_PATH WP_CLI PHP_BIN KEEP_RELEASES(default 5)
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+: "${SSH_HOST:?}" "${SSH_USER:?}" "${BASE:?}" "${WP_PATH:?}"
+SSH_PORT="${SSH_PORT:-22}"; KEEP="${KEEP_RELEASES:-5}"
+SSH="ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new"
+REL="$(date +%Y%m%d%H%M%S)-$(cat build/dist/REVISION 2>/dev/null || echo manual)"
+[ -d build/dist ] || scripts/build
+$SSH "$SSH_USER@$SSH_HOST" "mkdir -p '$BASE/releases/$REL'"
+rsync -rlptz -e "$SSH" build/dist/ "$SSH_USER@$SSH_HOST:$BASE/releases/$REL/"
+$SSH "$SSH_USER@$SSH_HOST" "set -e; ln -sfn '$BASE/releases/$REL' '$BASE/current.tmp' && mv -T '$BASE/current.tmp' '$BASE/current'; cd '$WP_PATH' && WP_PATH='$WP_PATH' WP_CLI='${WP_CLI:-wp}' PHP_BIN='${PHP_BIN:-}' bash '$BASE/current/scripts/post-deploy'; ls -1dt '$BASE'/releases/* | tail -n +$((KEEP+1)) | xargs -r rm -rf"
+echo "Released $REL"

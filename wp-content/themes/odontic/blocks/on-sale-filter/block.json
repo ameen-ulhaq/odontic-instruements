@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "odontic/on-sale-filter",
+	"title": "On Sale filter",
+	"category": "woocommerce",
+	"description": "Toggle that limits the shop to products on sale (adds ?on_sale=1).",
+	"attributes": {
+		"label": { "type": "string", "default": "On Sale" },
+		"hint": { "type": "string", "default": "Show only items on sale" }
+	},
+	"supports": { "html": false, "align": false },
+	"render": "file:./render.php"
+}

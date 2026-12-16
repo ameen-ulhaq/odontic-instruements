@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<ruleset name="Odontic">
+  <description>Coding standard for the theme and the core plugin.</description>
+  <file>wp-content/themes/odontic</file>
+  <file>wp-content/plugins/odontic-core</file>
+  <file>scripts</file>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <arg name="extensions" value="php"/>
+  <arg value="ps"/>
+  <config name="testVersion" value="7.4-"/>
+  <rule ref="PHPCompatibilityWP"/>
+  <rule ref="WordPress-Core">
+    <exclude name="WordPress.Files.FileName"/>
+    <exclude name="Generic.Formatting.MultipleStatementAlignment"/>
+    <exclude name="WordPress.PHP.DisallowShortTernary"/>
+    <exclude name="Universal.Operators.DisallowShortTernary"/>
+  </rule>
+  <rule ref="WordPress.WP.I18n">
+    <properties><property name="text_domain" type="array"><element value="odontic"/><element value="odontic-core"/></property></properties>
+  </rule>
+</ruleset>

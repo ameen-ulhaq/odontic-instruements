@@ -1,0 +1,40 @@
+{
+  "name": "odontic/store",
+  "description": "Odontic Instruements: WooCommerce store. Theme, core plugin, scripts and docs. WordPress itself and uploads are not in this repo.",
+  "type": "project",
+  "license": "proprietary",
+  "repositories": [
+    { "type": "composer", "url": "https://wpackagist.org", "only": ["wpackagist-plugin/*", "wpackagist-theme/*"] }
+  ],
+  "require": {
+    "php": ">=7.4",
+    "composer/installers": "^2.2",
+    "wpackagist-plugin/woocommerce": "^11.3",
+    "wpackagist-plugin/fluentform": "^7.0",
+    "wpackagist-plugin/mailpoet": "^5.48",
+    "wpackagist-plugin/woocommerce-gateway-stripe": "^11.3",
+    "wpackagist-plugin/woocommerce-paypal-payments": "^4.2"
+  },
+  "require-dev": {
+    "wp-coding-standards/wpcs": "^3.1",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+  },
+  "extra": {
+    "installer-paths": {
+      "wp-content/plugins/{$name}/": ["type:wordpress-plugin"],
+      "wp-content/themes/{$name}/": ["type:wordpress-theme"]
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "lint": "scripts/lint",
+    "cs": "phpcs"
+  }
+}

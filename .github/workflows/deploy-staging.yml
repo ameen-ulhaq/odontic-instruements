@@ -1,0 +1,29 @@
+name: Deploy staging
+on:
+  push:
+    branches: [staging]
+concurrency: deploy-staging
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging          # TODO: create the "staging" environment in GitHub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.2', tools: composer }
+      - run: scripts/lint
+      - run: scripts/build
+      - name: SSH key
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+        env: { SSH_PRIVATE_KEY: '${{ secrets.SSH_PRIVATE_KEY }}' }
+      - name: Deploy (plain rsync)  # TODO: switch to scripts/deploy-release if the host allows symlink releases
+        run: scripts/deploy-rsync
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}        # TODO
+          SSH_USER: ${{ vars.SSH_USER }}        # TODO
+          SSH_PORT: ${{ vars.SSH_PORT }}        # TODO (default 22)
+          WP_PATH: ${{ vars.WP_PATH }}          # TODO e.g. /var/www/staging
+          WP_CLI: ${{ vars.WP_CLI }}            # TODO e.g. /usr/local/bin/wp
+          PHP_BIN: ${{ vars.PHP_BIN }}          # TODO optional e.g. php8.2

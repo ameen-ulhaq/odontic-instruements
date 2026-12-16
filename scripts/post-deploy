@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Runs ON THE SERVER after files are in place. Never touches uploads or the database content.
+# Env: WP_PATH (WordPress root), WP_CLI (default wp), PHP_BIN (optional)
+set -euo pipefail
+: "${WP_PATH:?WP_PATH is required}"
+WP="${WP_CLI:-wp}"
+[ -n "${PHP_BIN:-}" ] && WP="$PHP_BIN $WP"
+cd "$WP_PATH"
+export WP_CLI="$WP"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+$WP core update-db --path="$WP_PATH"
+"$HERE/setup" --path="$WP_PATH"          # idempotent: activates plugins, creates what is missing
+$WP rewrite flush --path="$WP_PATH"
+$WP cache flush --path="$WP_PATH" || true
+$WP transient delete --all --path="$WP_PATH" || true
+echo "post-deploy done"

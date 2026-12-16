@@ -1,0 +1,121 @@
+[
+    {
+        "name": "Brand",
+        "slug": "brand",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Corrosion resistance",
+        "slug": "corrosion-resistance",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Features",
+        "slug": "features",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Finish",
+        "slug": "finish",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Instrument",
+        "slug": "instrument",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Instrument group",
+        "slug": "instrument-group",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Intended use",
+        "slug": "intended-use",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Type",
+        "slug": "item-type",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Material",
+        "slug": "material",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Model",
+        "slug": "model",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "MPN",
+        "slug": "mpn",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Package contents",
+        "slug": "package-contents",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Packaging",
+        "slug": "packaging",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Reusable",
+        "slug": "reusable",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Sterilisation",
+        "slug": "sterilisation",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Supplied sterile",
+        "slug": "supplied-sterile",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    },
+    {
+        "name": "Warranty",
+        "slug": "warranty",
+        "type": "select",
+        "orderby": "menu_order",
+        "public": 0
+    }
+]

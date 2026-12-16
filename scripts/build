@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Build the deployable tree into build/dist (no dev tools, no uploads, no DB, no premium files).
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+rm -rf build/dist && mkdir -p build/dist/wp-content/themes build/dist/wp-content/plugins
+if [ -f composer.json ]; then
+  # Free plugins (wpackagist) into a scratch vendor dir, so the working tree is never touched.
+  rm -rf build/composer && mkdir -p build/composer && cp composer.json build/composer/
+  [ -f composer.lock ] && cp composer.lock build/composer/
+  (cd build/composer && composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader)
+  for p in build/composer/wp-content/plugins/*/; do [ -d "$p" ] && cp -R "$p" build/dist/wp-content/plugins/; done
+fi
+cp -R wp-content/themes/odontic build/dist/wp-content/themes/
+cp -R wp-content/plugins/odontic-core build/dist/wp-content/plugins/
+cp -R scripts build/dist/scripts
+find build/dist -name '.DS_Store' -delete
+echo "$(git rev-parse --short HEAD 2>/dev/null || echo manual)" > build/dist/REVISION
+echo "Built build/dist ($(du -sh build/dist | cut -f1))"

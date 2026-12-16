@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Idempotent setup. Safe on every deploy. Usage: scripts/setup [--path=/path/to/wordpress]
+# WP-CLI binary: $WP_CLI (default: wp). Extra args are passed to every wp command.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WP="${WP_CLI:-wp}"
+run() { $WP "$@"; }
+
+# Theme and plugins. Free plugins come from composer; premium ones are installed by hand (docs/PREMIUM_PLUGINS.md).
+run theme activate odontic "$@" || true
+for p in odontic-core woocommerce fluentform woocommerce-gateway-stripe woocommerce-paypal-payments mailpoet yaycurrency; do
+  if run plugin is-installed "$p" "$@" 2>/dev/null; then
+    run plugin is-active "$p" "$@" 2>/dev/null || run plugin activate "$p" --skip-themes "$@"
+  else
+    echo "WARNING: plugin $p is not installed (see docs/PREMIUM_PLUGINS.md)" >&2
+  fi
+done
+
+# Fluent forms 3 (wholesale), 4 (quote), 6 (contact): created only when missing; ids are referenced by blocks.
+if run plugin is-active fluentform "$@" 2>/dev/null; then
+  for f in wholesale quote contact; do
+    run eval-file "$HERE/content/forms/$f.php" "$@"
+  done
+fi
+
+run eval-file "$HERE/lib/setup.php" "$@"
+run cache flush "$@" || true

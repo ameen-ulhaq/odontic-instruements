@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Roll the symlink back to the previous release (Option B), then flush caches. Never touches the DB.
+# Env: SSH_HOST SSH_USER SSH_PORT BASE WP_PATH WP_CLI [TARGET=<release id>]
+set -euo pipefail
+: "${SSH_HOST:?}" "${SSH_USER:?}" "${BASE:?}" "${WP_PATH:?}"
+SSH="ssh -p ${SSH_PORT:-22}"
+$SSH "$SSH_USER@$SSH_HOST" "set -e
+cur=\$(basename \$(readlink '$BASE/current'))
+tgt='${TARGET:-}'
+[ -n \"\$tgt\" ] || tgt=\$(ls -1t '$BASE/releases' | grep -vx \"\$cur\" | head -1)
+[ -d '$BASE/releases/'\$tgt ] || { echo 'No release to roll back to'; exit 1; }
+ln -sfn '$BASE/releases/'\$tgt '$BASE/current.tmp' && mv -T '$BASE/current.tmp' '$BASE/current'
+cd '$WP_PATH' && ${WP_CLI:-wp} --path='$WP_PATH' cache flush && ${WP_CLI:-wp} --path='$WP_PATH' rewrite flush
+echo \"Rolled back \$cur -> \$tgt\""

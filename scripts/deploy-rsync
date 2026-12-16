@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Option A: plain rsync into the live WordPress. Simple; right for shared/managed hosting.
+# Env (set by CI secrets/vars): SSH_HOST SSH_USER SSH_PORT WP_PATH WP_CLI PHP_BIN
+# Only the theme, odontic-core and the free plugins are synced. uploads/, wp-config.php and the DB are never touched.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+: "${SSH_HOST:?}" "${SSH_USER:?}" "${WP_PATH:?}"
+SSH_PORT="${SSH_PORT:-22}"
+SSH="ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new"
+DEST="$SSH_USER@$SSH_HOST:$WP_PATH"
+[ -d build/dist ] || scripts/build
+for d in themes/odontic plugins/odontic-core; do
+  rsync -rlptz --delete -e "$SSH" "build/dist/wp-content/$d/" "$DEST/wp-content/$d/"
+done
+# Free plugins: update in place, no --delete at the plugins root so premium plugins stay.
+for p in build/dist/wp-content/plugins/*/; do
+  n="$(basename "$p")"; [ "$n" = odontic-core ] && continue
+  rsync -rlptz --delete -e "$SSH" "$p" "$DEST/wp-content/plugins/$n/"
+done
+rsync -rlptz --delete -e "$SSH" build/dist/scripts/ "$DEST/scripts/"
+$SSH "$SSH_USER@$SSH_HOST" "cd '$WP_PATH' && WP_PATH='$WP_PATH' WP_CLI='${WP_CLI:-wp}' PHP_BIN='${PHP_BIN:-}' bash scripts/post-deploy"

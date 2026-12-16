@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Dev/staging sample data. Refuses to run when WP_ENVIRONMENT_TYPE is production.
+# Usage: scripts/seed [purge] [wp args like --path=...]
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WP="${WP_CLI:-wp}"
+if [ "${WP_ENVIRONMENT_TYPE:-}" = "production" ]; then echo "Refusing to run: WP_ENVIRONMENT_TYPE=production" >&2; exit 1; fi
+PURGE=""; if [ "${1:-}" = "purge" ]; then PURGE=purge; shift; fi
+ENVT="$($WP eval 'echo wp_get_environment_type();' "$@" 2>/dev/null || true)"
+if [ "$ENVT" = "production" ]; then echo "Refusing to run: site environment type is production" >&2; exit 1; fi
+$WP eval-file "$HERE/lib/seed.php" $PURGE "$@"

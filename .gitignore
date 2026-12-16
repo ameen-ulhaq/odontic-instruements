@@ -1,0 +1,38 @@
+# Whitelist repo: ignore everything, then allow only what we own.
+/*
+!/.gitignore
+!/.gitattributes
+!/.editorconfig
+!/.github/
+!/README.md
+!/composer.json
+!/composer.lock
+!/phpcs.xml.dist
+!/docs/
+!/scripts/
+!/wp-content/
+
+# Inside wp-content only our theme and plugin.
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/odontic/
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/odontic-core/
+
+# Never, anywhere
+wp-config.php
+wp-config-*.php
+.env
+.env.*
+*.sql
+*.sqlite
+*.log
+*.zip
+*.tar.gz
+.DS_Store
+node_modules/
+vendor/
+build/
+.ht.sqlite
